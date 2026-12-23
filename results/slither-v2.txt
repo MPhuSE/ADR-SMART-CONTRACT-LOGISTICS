@@ -1,0 +1,397 @@
+Slither 0.11.6 | Hardhat | e7d652ff04d1aa9d371641de99973e8ce4b4a358
+https://github.com/MPhuSE/ADR-SMART-CONTRACT-LOGISTICS/actions/runs/51389940726/job/158781591845
+CI detector output (timestamps removed) and counts from findings.json
+
+Detector: reentrancy-no-eth
+Reentrancy in DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322):
+	External calls:
+	- registry.slash(m,SLASH_AMOUNT) (contracts/DisputeResolutionV2.sol#272)
+	- registry.releaseArbitrator(m) (contracts/DisputeResolutionV2.sol#273)
+	- registry.reward(m_scope_1,0) (contracts/DisputeResolutionV2.sol#296)
+	- registry.releaseArbitrator(m_scope_1) (contracts/DisputeResolutionV2.sol#298)
+	State variables written after the call(s):
+	- d.appealBond = 0 (contracts/DisputeResolutionV2.sol#304)
+	DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88) can be used in cross function reentrancies:
+	- DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128)
+	- DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340)
+	- DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216)
+	- DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144)
+	- DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88)
+	- DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187)
+	- DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322)
+	- DisputeResolutionV2.getTier2Jury(uint256) (contracts/DisputeResolutionV2.sol#367-369)
+	- DisputeResolutionV2.getTier3Panel(uint256) (contracts/DisputeResolutionV2.sol#371-373)
+	- DisputeResolutionV2.isJuryMember(uint256,address,bool) (contracts/DisputeResolutionV2.sol#189-196)
+	- DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174)
+	- DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255)
+	- DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229)
+	- d.finalRuling = Ruling.None (contracts/DisputeResolutionV2.sol#307)
+	DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88) can be used in cross function reentrancies:
+	- DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128)
+	- DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340)
+	- DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216)
+	- DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144)
+	- DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88)
+	- DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187)
+	- DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322)
+	- DisputeResolutionV2.getTier2Jury(uint256) (contracts/DisputeResolutionV2.sol#367-369)
+	- DisputeResolutionV2.getTier3Panel(uint256) (contracts/DisputeResolutionV2.sol#371-373)
+	- DisputeResolutionV2.isJuryMember(uint256,address,bool) (contracts/DisputeResolutionV2.sol#189-196)
+	- DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174)
+	- DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255)
+	- DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229)
+	- d.state = State.Referred (contracts/DisputeResolutionV2.sol#308)
+	DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88) can be used in cross function reentrancies:
+	- DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128)
+	- DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340)
+	- DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216)
+	- DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144)
+	- DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88)
+	- DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187)
+	- DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322)
+	- DisputeResolutionV2.getTier2Jury(uint256) (contracts/DisputeResolutionV2.sol#367-369)
+	- DisputeResolutionV2.getTier3Panel(uint256) (contracts/DisputeResolutionV2.sol#371-373)
+	- DisputeResolutionV2.isJuryMember(uint256,address,bool) (contracts/DisputeResolutionV2.sol#189-196)
+	- DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174)
+	- DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255)
+	- DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229)
+	- d.state = State.Tier3Resolved (contracts/DisputeResolutionV2.sol#313)
+	DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88) can be used in cross function reentrancies:
+	- DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128)
+	- DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340)
+	- DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216)
+	- DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144)
+	- DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88)
+	- DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187)
+	- DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322)
+	- DisputeResolutionV2.getTier2Jury(uint256) (contracts/DisputeResolutionV2.sol#367-369)
+	- DisputeResolutionV2.getTier3Panel(uint256) (contracts/DisputeResolutionV2.sol#371-373)
+	- DisputeResolutionV2.isJuryMember(uint256,address,bool) (contracts/DisputeResolutionV2.sol#189-196)
+	- DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174)
+	- DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255)
+	- DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229)
+	- d.finalRuling = finalRuling (contracts/DisputeResolutionV2.sol#314)
+	DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88) can be used in cross function reentrancies:
+	- DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128)
+	- DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340)
+	- DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216)
+	- DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144)
+	- DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88)
+	- DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187)
+	- DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322)
+	- DisputeResolutionV2.getTier2Jury(uint256) (contracts/DisputeResolutionV2.sol#367-369)
+	- DisputeResolutionV2.getTier3Panel(uint256) (contracts/DisputeResolutionV2.sol#371-373)
+	- DisputeResolutionV2.isJuryMember(uint256,address,bool) (contracts/DisputeResolutionV2.sol#189-196)
+	- DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174)
+	- DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255)
+	- DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229)
+	- d.state = State.Tier2Resolved (contracts/DisputeResolutionV2.sol#317)
+	DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88) can be used in cross function reentrancies:
+	- DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128)
+	- DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340)
+	- DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216)
+	- DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144)
+	- DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88)
+	- DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187)
+	- DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322)
+	- DisputeResolutionV2.getTier2Jury(uint256) (contracts/DisputeResolutionV2.sol#367-369)
+	- DisputeResolutionV2.getTier3Panel(uint256) (contracts/DisputeResolutionV2.sol#371-373)
+	- DisputeResolutionV2.isJuryMember(uint256,address,bool) (contracts/DisputeResolutionV2.sol#189-196)
+	- DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174)
+	- DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255)
+	- DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229)
+	- d.deadline = clock() + REVIEW (contracts/DisputeResolutionV2.sol#318)
+	DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88) can be used in cross function reentrancies:
+	- DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128)
+	- DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340)
+	- DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216)
+	- DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144)
+	- DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88)
+	- DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187)
+	- DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322)
+	- DisputeResolutionV2.getTier2Jury(uint256) (contracts/DisputeResolutionV2.sol#367-369)
+	- DisputeResolutionV2.getTier3Panel(uint256) (contracts/DisputeResolutionV2.sol#371-373)
+	- DisputeResolutionV2.isJuryMember(uint256,address,bool) (contracts/DisputeResolutionV2.sol#189-196)
+	- DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174)
+	- DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255)
+	- DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229)
+	- d.finalRuling = finalRuling (contracts/DisputeResolutionV2.sol#319)
+	DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88) can be used in cross function reentrancies:
+	- DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128)
+	- DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340)
+	- DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216)
+	- DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144)
+	- DisputeResolutionV2.disputes (contracts/DisputeResolutionV2.sol#88)
+	- DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187)
+	- DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322)
+	- DisputeResolutionV2.getTier2Jury(uint256) (contracts/DisputeResolutionV2.sol#367-369)
+	- DisputeResolutionV2.getTier3Panel(uint256) (contracts/DisputeResolutionV2.sol#371-373)
+	- DisputeResolutionV2.isJuryMember(uint256,address,bool) (contracts/DisputeResolutionV2.sol#189-196)
+	- DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174)
+	- DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255)
+	- DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+
+Detector: uninitialized-local
+DisputeRegistryV2._select(address[],mapping(address => DisputeRegistryV2.ArbitratorProfile),uint256,uint256,uint256).found (contracts/DisputeRegistryV2.sol#172) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: unused-return
+DisputeResolutionV2._party(uint256,uint256) (contracts/DisputeResolutionV2.sol#72-76) ignores return value by (buyer,seller,None,active,count) = slaContract.slas(slaId) (contracts/DisputeResolutionV2.sol#73)
+DisputeResolutionV2.createDispute(uint256,uint256,string) (contracts/DisputeResolutionV2.sol#130-144) ignores return value by (snapshot[dId],None) = slaContract.evaluateClause(_slaId,_clauseId) (contracts/DisputeResolutionV2.sol#133)
+DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174) ignores return value by (dType,None,None,None) = slaContract.getClause(d.slaId,d.clauseId) (contracts/DisputeResolutionV2.sol#150)
+DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340) ignores return value by (buyer,seller,None,None,None) = slaContract.slas(d.slaId) (contracts/DisputeResolutionV2.sol#327)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: calls-loop
+DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128) has external calls inside a loop: registry.lockArbitrator(assignees[i]) (contracts/DisputeResolutionV2.sol#126)
+	Calls stack containing the loop:
+		DisputeResolutionV2.escalateToTier2(uint256)
+DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322) has external calls inside a loop: registry.slash(m,SLASH_AMOUNT) (contracts/DisputeResolutionV2.sol#272)
+DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322) has external calls inside a loop: registry.releaseArbitrator(m) (contracts/DisputeResolutionV2.sol#273)
+DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322) has external calls inside a loop: registry.reward(m_scope_1,0) (contracts/DisputeResolutionV2.sol#296)
+DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322) has external calls inside a loop: registry.releaseArbitrator(m_scope_1) (contracts/DisputeResolutionV2.sol#298)
+DisputeResolutionV2._assignJury(uint256,uint256,bool) (contracts/DisputeResolutionV2.sol#115-128) has external calls inside a loop: registry.lockArbitrator(assignees[i]) (contracts/DisputeResolutionV2.sol#126)
+	Calls stack containing the loop:
+		DisputeResolutionV2.appealToTier3(uint256)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: reentrancy-benign
+Reentrancy in DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322):
+	External calls:
+	- registry.slash(m,SLASH_AMOUNT) (contracts/DisputeResolutionV2.sol#272)
+	- registry.releaseArbitrator(m) (contracts/DisputeResolutionV2.sol#273)
+	- registry.reward(m_scope_1,0) (contracts/DisputeResolutionV2.sol#296)
+	- registry.releaseArbitrator(m_scope_1) (contracts/DisputeResolutionV2.sol#298)
+	State variables written after the call(s):
+	- refunds[d.appellant] += d.appealBond (contracts/DisputeResolutionV2.sol#303)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+
+Detector: reentrancy-events
+Reentrancy in DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340):
+	External calls:
+	- _assignJury(_disputeId,5,true) (contracts/DisputeResolutionV2.sol#337)
+		- registry.lockArbitrator(assignees[i]) (contracts/DisputeResolutionV2.sol#126)
+	Event emitted after the call(s):
+	- AppealedToTier3(_disputeId,msg.sender) (contracts/DisputeResolutionV2.sol#339)
+Reentrancy in DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187):
+	External calls:
+	- _assignJury(_disputeId,3,false) (contracts/DisputeResolutionV2.sol#184)
+		- registry.lockArbitrator(assignees[i]) (contracts/DisputeResolutionV2.sol#126)
+	Event emitted after the call(s):
+	- EscalatedToTier2(_disputeId) (contracts/DisputeResolutionV2.sol#186)
+Reentrancy in DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322):
+	External calls:
+	- registry.slash(m,SLASH_AMOUNT) (contracts/DisputeResolutionV2.sol#272)
+	- registry.releaseArbitrator(m) (contracts/DisputeResolutionV2.sol#273)
+	- registry.reward(m_scope_1,0) (contracts/DisputeResolutionV2.sol#296)
+	- registry.releaseArbitrator(m_scope_1) (contracts/DisputeResolutionV2.sol#298)
+	Event emitted after the call(s):
+	- Referred(_disputeId,buyerVotes + sellerVotes) (contracts/DisputeResolutionV2.sol#309)
+	- Tier2Resolved(_disputeId,finalRuling) (contracts/DisputeResolutionV2.sol#320)
+	- Tier3Resolved(_disputeId,finalRuling) (contracts/DisputeResolutionV2.sol#315)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: timestamp
+DisputeResolutionV2.resolveTier1(uint256) (contracts/DisputeResolutionV2.sol#146-174) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(d.state == State.Disputed,Invalid state) (contracts/DisputeResolutionV2.sol#148)
+DisputeResolutionV2.escalateToTier2(uint256) (contracts/DisputeResolutionV2.sol#176-187) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(d.state == State.Disputed || d.state == State.Tier1Resolved,Invalid state) (contracts/DisputeResolutionV2.sol#178)
+	- require(bool,string)(clock() <= d.deadline,Review expired) (contracts/DisputeResolutionV2.sol#181)
+DisputeResolutionV2.commitVote(uint256,bytes32) (contracts/DisputeResolutionV2.sol#198-216) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(d.state == State.Tier2Commit || d.state == State.Tier3Commit,Not in commit phase) (contracts/DisputeResolutionV2.sol#200)
+	- require(bool,string)(clock() <= d.deadline,Commit window closed) (contracts/DisputeResolutionV2.sol#201)
+	- require(bool,string)(d.tier3Commits[msg.sender] == bytes32(0),Already committed) (contracts/DisputeResolutionV2.sol#208)
+	- require(bool,string)(d.tier2Commits[msg.sender] == bytes32(0),Already committed) (contracts/DisputeResolutionV2.sol#211)
+DisputeResolutionV2.transitionToReveal(uint256) (contracts/DisputeResolutionV2.sol#218-229) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(d.state == State.Tier2Commit || d.state == State.Tier3Commit,Invalid state) (contracts/DisputeResolutionV2.sol#220)
+	- require(bool,string)(clock() > d.deadline,Commit window active) (contracts/DisputeResolutionV2.sol#221)
+DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32) (contracts/DisputeResolutionV2.sol#231-255) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(d.state == State.Tier2Reveal || d.state == State.Tier3Reveal,Not in reveal phase) (contracts/DisputeResolutionV2.sol#233)
+	- require(bool,string)(clock() <= d.deadline,Reveal window closed) (contracts/DisputeResolutionV2.sol#234)
+	- require(bool,string)(! d.tier3HasRevealed[msg.sender],Already revealed) (contracts/DisputeResolutionV2.sol#243)
+	- require(bool,string)(d.tier3Commits[msg.sender] == expectedHash,Invalid reveal) (contracts/DisputeResolutionV2.sol#244)
+	- require(bool,string)(! d.tier2HasRevealed[msg.sender],Already revealed) (contracts/DisputeResolutionV2.sol#248)
+	- require(bool,string)(d.tier2Commits[msg.sender] == expectedHash,Invalid reveal) (contracts/DisputeResolutionV2.sol#249)
+DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(d.state == State.Tier2Reveal || d.state == State.Tier3Reveal,Not in reveal phase) (contracts/DisputeResolutionV2.sol#259)
+	- require(bool,string)(clock() > d.deadline,Reveal window active) (contracts/DisputeResolutionV2.sol#260)
+DisputeResolutionV2.appealToTier3(uint256) (contracts/DisputeResolutionV2.sol#324-340) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(d.state == State.Tier2Resolved,Not resolved in Tier 2) (contracts/DisputeResolutionV2.sol#326)
+	- require(bool,string)(clock() <= d.deadline,Review expired) (contracts/DisputeResolutionV2.sol#329)
+DisputeResolutionV2.enforce(uint256) (contracts/DisputeResolutionV2.sol#342-355) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(d.state == State.Tier1Resolved || d.state == State.Tier2Resolved || d.state == State.Tier3Resolved,Not resolved) (contracts/DisputeResolutionV2.sol#344-349)
+	- require(bool,string)(d.finalRuling != Ruling.None,Missing decision) (contracts/DisputeResolutionV2.sol#351)
+	- require(bool,string)(d.state == State.Tier3Resolved || clock() > d.deadline,Review open) (contracts/DisputeResolutionV2.sol#352)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+StorageSlot.getAddressSlot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#66-70) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#67-69)
+StorageSlot.getBooleanSlot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#75-79) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#76-78)
+StorageSlot.getBytes32Slot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#84-88) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#85-87)
+StorageSlot.getUint256Slot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#93-97) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#94-96)
+StorageSlot.getInt256Slot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#102-106) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#103-105)
+StorageSlot.getStringSlot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#111-115) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#112-114)
+StorageSlot.getStringSlot(string) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#120-124) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#121-123)
+StorageSlot.getBytesSlot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#129-133) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#130-132)
+StorageSlot.getBytesSlot(bytes) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#138-142) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#139-141)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: pragma
+3 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#5)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+		-^0.8.20 (contracts/DisputeRegistryV2.sol#2)
+		-^0.8.20 (contracts/DisputeResolutionV2.sol#2)
+		-^0.8.20 (contracts/EvidenceVault.sol#2)
+		-^0.8.20 (contracts/SLAContract.sol#2)
+	- Version constraint >=0.8.4 is used by:
+		->=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+	- Version constraint >=0.4.16 is used by:
+		->=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+
+Detector: cyclomatic-complexity
+DisputeResolutionV2.finalizeVote(uint256) (contracts/DisputeResolutionV2.sol#257-322) has a high cyclomatic complexity (18).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#5)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (contracts/DisputeRegistryV2.sol#2)
+	- ^0.8.20 (contracts/DisputeResolutionV2.sol#2)
+	- ^0.8.20 (contracts/EvidenceVault.sol#2)
+	- ^0.8.20 (contracts/SLAContract.sol#2)
+Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables.
+It is used by:
+	- >=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- DirtyBytesArrayToStorage
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching
+	- EmptyByteArrayCopy
+	- DynamicArrayCleanup
+	- ImplicitConstructorCallvalueCheck
+	- TupleAssignmentMultiStackSlotComponents
+	- MemoryArrayCreationOverflow
+	- privateCanBeOverridden
+	- SignedArrayStorageCopy
+	- ABIEncoderV2StorageArrayWithMultiSlotElement
+	- DynamicConstructorArgumentsClippedABIV2
+	- UninitializedFunctionPointerInConstructor_0.4.x
+	- IncorrectEventSignatureInLibraries_0.4.x
+	- ExpExponentCleanup
+	- NestedArrayFunctionCallDecoder
+	- ZeroFunctionSelector.
+It is used by:
+	- >=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in DisputeRegistryV2.unstake() (contracts/DisputeRegistryV2.sol#90-111):
+	- (sent,None) = address(msg.sender).call{value: amount}() (contracts/DisputeRegistryV2.sol#96)
+	- (sent_scope_1,None) = address(msg.sender).call{value: amount_scope_0}() (contracts/DisputeRegistryV2.sol#105)
+Low level call in DisputeResolutionV2.claimRefund() (contracts/DisputeResolutionV2.sol#78-85):
+	- (sent,None) = address(msg.sender).call{value: amount}() (contracts/DisputeResolutionV2.sol#82)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: naming-convention
+Parameter DisputeRegistryV2.lockArbitrator(address)._arbitrator (contracts/DisputeRegistryV2.sol#113) is not in mixedCase
+Parameter DisputeRegistryV2.releaseArbitrator(address)._arbitrator (contracts/DisputeRegistryV2.sol#121) is not in mixedCase
+Parameter DisputeRegistryV2.slash(address,uint256)._user (contracts/DisputeRegistryV2.sol#133) is not in mixedCase
+Parameter DisputeRegistryV2.slash(address,uint256)._amount (contracts/DisputeRegistryV2.sol#133) is not in mixedCase
+Parameter DisputeRegistryV2.reward(address,uint256)._user (contracts/DisputeRegistryV2.sol#148) is not in mixedCase
+Parameter DisputeRegistryV2.reward(address,uint256)._amount (contracts/DisputeRegistryV2.sol#148) is not in mixedCase
+Parameter DisputeResolutionV2.createDispute(uint256,uint256,string)._slaId (contracts/DisputeResolutionV2.sol#130) is not in mixedCase
+Parameter DisputeResolutionV2.createDispute(uint256,uint256,string)._clauseId (contracts/DisputeResolutionV2.sol#130) is not in mixedCase
+Parameter DisputeResolutionV2.createDispute(uint256,uint256,string)._initialEvidenceCID (contracts/DisputeResolutionV2.sol#130) is not in mixedCase
+Parameter DisputeResolutionV2.resolveTier1(uint256)._disputeId (contracts/DisputeResolutionV2.sol#146) is not in mixedCase
+Parameter DisputeResolutionV2.escalateToTier2(uint256)._disputeId (contracts/DisputeResolutionV2.sol#176) is not in mixedCase
+Parameter DisputeResolutionV2.isJuryMember(uint256,address,bool)._disputeId (contracts/DisputeResolutionV2.sol#189) is not in mixedCase
+Parameter DisputeResolutionV2.isJuryMember(uint256,address,bool)._voter (contracts/DisputeResolutionV2.sol#189) is not in mixedCase
+Parameter DisputeResolutionV2.isJuryMember(uint256,address,bool)._isTier3 (contracts/DisputeResolutionV2.sol#189) is not in mixedCase
+Parameter DisputeResolutionV2.commitVote(uint256,bytes32)._disputeId (contracts/DisputeResolutionV2.sol#198) is not in mixedCase
+Parameter DisputeResolutionV2.commitVote(uint256,bytes32)._commitHash (contracts/DisputeResolutionV2.sol#198) is not in mixedCase
+Parameter DisputeResolutionV2.transitionToReveal(uint256)._disputeId (contracts/DisputeResolutionV2.sol#218) is not in mixedCase
+Parameter DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32)._disputeId (contracts/DisputeResolutionV2.sol#231) is not in mixedCase
+Parameter DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32)._vote (contracts/DisputeResolutionV2.sol#231) is not in mixedCase
+Parameter DisputeResolutionV2.revealVote(uint256,DisputeResolutionV2.Ruling,bytes32)._salt (contracts/DisputeResolutionV2.sol#231) is not in mixedCase
+Parameter DisputeResolutionV2.finalizeVote(uint256)._disputeId (contracts/DisputeResolutionV2.sol#257) is not in mixedCase
+Parameter DisputeResolutionV2.appealToTier3(uint256)._disputeId (contracts/DisputeResolutionV2.sol#324) is not in mixedCase
+Parameter DisputeResolutionV2.enforce(uint256)._disputeId (contracts/DisputeResolutionV2.sol#342) is not in mixedCase
+Parameter DisputeResolutionV2.getTier2Jury(uint256)._disputeId (contracts/DisputeResolutionV2.sol#367) is not in mixedCase
+Parameter DisputeResolutionV2.getTier3Panel(uint256)._disputeId (contracts/DisputeResolutionV2.sol#371) is not in mixedCase
+Parameter EvidenceVault.submitEvidence(uint256,string,bytes32)._disputeId (contracts/EvidenceVault.sol#18) is not in mixedCase
+Parameter EvidenceVault.submitEvidence(uint256,string,bytes32)._ipfsCID (contracts/EvidenceVault.sol#18) is not in mixedCase
+Parameter EvidenceVault.submitEvidence(uint256,string,bytes32)._evidenceHash (contracts/EvidenceVault.sol#18) is not in mixedCase
+Parameter EvidenceVault.verifyEvidence(uint256,uint256,bytes32)._disputeId (contracts/EvidenceVault.sol#34) is not in mixedCase
+Parameter EvidenceVault.verifyEvidence(uint256,uint256,bytes32)._evidenceIndex (contracts/EvidenceVault.sol#34) is not in mixedCase
+Parameter EvidenceVault.verifyEvidence(uint256,uint256,bytes32)._computedHash (contracts/EvidenceVault.sol#34) is not in mixedCase
+Parameter EvidenceVault.getEvidenceCount(uint256)._disputeId (contracts/EvidenceVault.sol#39) is not in mixedCase
+Parameter EvidenceVault.getEvidence(uint256,uint256)._disputeId (contracts/EvidenceVault.sol#43) is not in mixedCase
+Parameter EvidenceVault.getEvidence(uint256,uint256)._evidenceIndex (contracts/EvidenceVault.sol#43) is not in mixedCase
+Parameter SLAContract.createSLA(address,address,uint256,SLAContract.Clause[])._buyer (contracts/SLAContract.sol#67) is not in mixedCase
+Parameter SLAContract.createSLA(address,address,uint256,SLAContract.Clause[])._seller (contracts/SLAContract.sol#68) is not in mixedCase
+Parameter SLAContract.createSLA(address,address,uint256,SLAContract.Clause[])._escrowValue (contracts/SLAContract.sol#69) is not in mixedCase
+Parameter SLAContract.createSLA(address,address,uint256,SLAContract.Clause[])._clauses (contracts/SLAContract.sol#70) is not in mixedCase
+Parameter SLAContract.updateMeasuredValue(uint256,uint256,uint256)._slaId (contracts/SLAContract.sol#89) is not in mixedCase
+Parameter SLAContract.updateMeasuredValue(uint256,uint256,uint256)._clauseId (contracts/SLAContract.sol#89) is not in mixedCase
+Parameter SLAContract.updateMeasuredValue(uint256,uint256,uint256)._measuredValue (contracts/SLAContract.sol#89) is not in mixedCase
+Parameter SLAContract.evaluateClause(uint256,uint256)._slaId (contracts/SLAContract.sol#99) is not in mixedCase
+Parameter SLAContract.evaluateClause(uint256,uint256)._clauseId (contracts/SLAContract.sol#99) is not in mixedCase
+Parameter SLAContract.getClause(uint256,uint256)._slaId (contracts/SLAContract.sol#131) is not in mixedCase
+Parameter SLAContract.getClause(uint256,uint256)._clauseId (contracts/SLAContract.sol#131) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+
+Detector: unindexed-event-address
+Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+
+Detector: immutable-states
+DisputeResolutionV2.evidenceVault (contracts/DisputeResolutionV2.sol#13) should be immutable 
+DisputeResolutionV2.registry (contracts/DisputeResolutionV2.sol#14) should be immutable 
+DisputeResolutionV2.slaContract (contracts/DisputeResolutionV2.sol#12) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+. analyzed (13 contracts with 102 detectors), 90 result(s) found
+DETECTORS Counter({'Informational': 63, 'Low': 18, 'Medium': 6, 'Optimization': 3})
