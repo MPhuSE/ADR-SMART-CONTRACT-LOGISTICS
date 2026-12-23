@@ -1,0 +1,44 @@
+name: ADR paired comparison
+on:
+  push:
+    branches: [research/adr-v2-paired]
+    paths: ['scripts/paired.js', 'test/paired.js', '.github/workflows/paired.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx hardhat test
+      - run: |
+          if test -f scripts/paired.js; then
+            node scripts/paired.js
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-output
+          path: paired-output/
+  slither:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: |
+          pipx install slither-analyzer==0.11.6
+          slither . --json findings.json --fail-none
+          python -c "import collections,json; d=json.load(open('findings.json'));assert d['success']; print('DETECTORS',collections.Counter(i['impact'] for i in d['results']['detectors']))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slither-output
+          path: findings.json
