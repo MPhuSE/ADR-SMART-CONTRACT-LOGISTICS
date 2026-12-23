@@ -28,6 +28,9 @@ jobs:
           path: paired-output/
   slither:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        revision: [V1, V2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,10 +38,11 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: |
+          if [ "${{ matrix.revision }}" = V1 ]; then rm contracts/*V2.sol; else rm contracts/DisputeResolution.sol contracts/DisputeRegistry.sol; fi
           pipx install slither-analyzer==0.11.6
-          slither . --json findings.json --fail-none
+          slither . --compile-force-framework hardhat --json findings.json --fail-none
           python -c "import collections,json; d=json.load(open('findings.json'));assert d['success']; print('DETECTORS',collections.Counter(i['impact'] for i in d['results']['detectors']))"
       - uses: actions/upload-artifact@v4
         with:
-          name: slither-output
+          name: slither-output-${{ matrix.revision }}
           path: findings.json
